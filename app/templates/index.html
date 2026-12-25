@@ -97,15 +97,17 @@
 				</div>
 				<div class="col-md-4">
 					<label for="FastingBS" class="form-label"
-						>Fasting Blood Sugar:</label
+						>Fasting Blood Sugar above 120 mg/dl:</label
 					>
-					<input
-						type="number"
+					<select
 						class="form-control"
 						id="FastingBS"
 						name="FastingBS"
 						required
-					/>
+					>
+						<option value="0">No</option>
+						<option value="1">Yes</option>
+					</select>
 				</div>
 				<div class="col-md-4">
 					<label for="MaxHR" class="form-label"

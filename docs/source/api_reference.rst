@@ -82,15 +82,15 @@ The request must contain the following form fields:
 
 - **Age** (int)  
 - **Sex** (str: `"M"` or `"F"`)  
-- **ChestPainType** (str)  
+- **ChestPainType** (str: `"TA"`, `"ATA"`, `"NAP"` or `"ASY"`)  
 - **Cholesterol** (int)  
-- **FastingBS** (int)  
+- **FastingBS** (int: `1` if above 120 mg/dl, otherwise `0`)  
 - **MaxHR** (int)  
-- **ExerciseAngina** (str: `"0"` or `"1"`)  
+- **ExerciseAngina** (str: `"Y"` or `"N"`)  
 - **Oldpeak** (float)  
-- **ST_Slope** (str)  
+- **ST_Slope** (str: `"Up"`, `"Flat"` or `"Down"`)  
 
-If any of these parameters are missing, the API will return a `400 Bad Request` error with a JSON response:
+If a parameter is missing or has a value that the model does not know, the API will return a `400 Bad Request` error with a JSON response:
 
 .. code-block:: json
 
@@ -106,7 +106,7 @@ Example Request (Form Data Mode)
     POST /output HTTP/1.1
     Content-Type: application/x-www-form-urlencoded
 
-    Age=55&Sex=M&ChestPainType=2&Cholesterol=200&FastingBS=0&MaxHR=160&ExerciseAngina=0&Oldpeak=1.2&ST_Slope=2
+    Age=55&Sex=M&ChestPainType=ATA&Cholesterol=200&FastingBS=0&MaxHR=160&ExerciseAngina=N&Oldpeak=1.2&ST_Slope=Up
 
 Example Request (JSON Mode)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -118,13 +118,13 @@ If the request is sent as JSON, it should be formatted as follows:
     {
         "Age": 55,
         "Sex": "M",
-        "ChestPainType": "2",
+        "ChestPainType": "ATA",
         "Cholesterol": 200,
         "FastingBS": 0,
         "MaxHR": 160,
-        "ExerciseAngina": "0",
+        "ExerciseAngina": "N",
         "Oldpeak": 1.2,
-        "ST_Slope": "2"
+        "ST_Slope": "Up"
     }
 
 Example Response (JSON Mode)

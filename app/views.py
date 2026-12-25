@@ -1,7 +1,7 @@
 from typing import Union
 from flask import Blueprint, render_template, request, jsonify
 
-from app.models import predict_risk
+from app.models import FEATURES, predict_risk
 
 views = Blueprint("views", __name__)
 
@@ -47,39 +47,9 @@ def output() -> Union[str, tuple]:
     Returns:
         Union[str, tuple]: The rendered HTML content or a JSON response with status code
     """
-    # Define feature keys to extract data more dynamically and ensure consistency
-    # feature_keys: list[str] = [
-    #     "age",
-    #     "chest_pain",
-    #     "shortness_of_breath",
-    #     "fatigue",
-    #     "palpitations",
-    #     "dizziness",
-    #     "swelling",
-    #     "radiating_pain",
-    #     "cold_sweats",
-    #     "blood_pressure",
-    #     "cholesterol_high",
-    #     "diabetes",
-    #     "smoker",
-    #     "obesity",
-    #     "family_history",
-    # ]
-    feature_keys: list[str] = [
-        "Age",
-        "Sex",
-        "ChestPainType",
-        "Cholesterol",
-        "FastingBS",
-        "MaxHR",
-        "ExerciseAngina",
-        "Oldpeak",
-        "ST_Slope",
-    ]
-
     # Extract data from form and convert parameters to int or float or string
     features: list[int | float | str] = []
-    for key in feature_keys:
+    for key in FEATURES:
         value = request.form.get(key)
         if value is None:
             return (
@@ -94,10 +64,11 @@ def output() -> Union[str, tuple]:
             except ValueError:
                 features.append(str(value))
 
-    # Call the model prediction function, assuming it accepts a list of ints
-    result: int = predict_risk(
-        features
-    )  # Ensure this function is imported and defined properly
+    try:
+        result: int = predict_risk(features)
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 400
+
     if request.is_json:
         return jsonify({"prediction": result})
 
